@@ -1,0 +1,6 @@
+{
+  "schema": "nexus-release-channel/v1",
+  "channel": "production",
+  "record_glob": "releases/*_v.*.json",
+  "latest_manifest": "latest.json"
+}
