@@ -1,0 +1,63 @@
+{
+  "schema": "nexus-release-record/v1",
+  "channel": "prod",
+  "release": {
+    "id": 493731603,
+    "tag": "Windows_v.2.0.1",
+    "title": "Nexus Windows v2.0.1",
+    "url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/tag/Windows_v.2.0.1",
+    "api_url": "https://api.github.com/repos/NexusNotesApp/Nexus_Releases/releases/493731603",
+    "created_at": "2026-10-11T17:12:47Z"
+  },
+  "platform": "Windows",
+  "architectures": [
+    "x64"
+  ],
+  "version": "2.0.1",
+  "build": null,
+  "source": {
+    "repo": "NexusNotesApp/Nexus_Notes",
+    "sha": "02d61c1748c23579a609cf2140ed89661d4caf2b",
+    "ref": "main"
+  },
+  "artifacts": [
+    {
+      "name": "Nexus-Notes-2.0.0-build89-windows-x64-prod.zip",
+      "size": 87151717,
+      "sha256": "59afaeb390a50dc802b6b3ab3c19f29943f43295d23782e4395c21b8bcc5001c",
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/Windows_v.2.0.1/Nexus-Notes-2.0.0-build89-windows-x64-prod.zip",
+      "content_type": "application/zip"
+    },
+    {
+      "name": "Nexus-Notes-Setup-2.0.0-build89-windows-x64.exe",
+      "size": 62262333,
+      "sha256": "d74fb6febb37027dfe2248f26bd0055f8ac53180916d39451e84b0fdee2e38e8",
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/Windows_v.2.0.1/Nexus-Notes-Setup-2.0.0-build89-windows-x64.exe",
+      "content_type": "application/x-msdownload"
+    }
+  ],
+  "signing": {
+    "status": "unsigned"
+  },
+  "notarization": {
+    "status": "not-applicable"
+  },
+  "provenance": {
+    "builder": "windows-c",
+    "story": "NX-2015"
+  },
+  "notes": "## Nexus Notes v2.0.1 (build 89) \u00e2\u20ac\u201d Windows\n\n**Pre-Release for owner testing \u00e2\u20ac\u201d NOT approved for distribution.**\n\n- Source: `main` @ `02d61c1748c23579a609cf2140ed89661d4caf2b` (owner-authorized develop\u00e2\u2020\u2019main merge; conditional approval `beb3da8c0`)\n- Built: 2026-12-22, agent `windows-c`, production bindings (`nexus-notes-production-8d9c7`, `nexus-notes.net`) compiled in and gate-verified \u00e2\u20ac\u201d no dev endpoints, no emulator/test seams\n- Previous: v2.0.0 (build 45, 2026-12-06)\n\n### What is in 2.0.1\n\n- Microsoft email chain: NX-1992 panel, NX-2010 client_id, OAuth flight-TTL fix, redirect_host seam\n- Sync/auth fixes: NX-2000 403-class handling, NX-2001 protocolVersion, NX-1987 merge I/O\n- NX-1184 remote-wipe SPKI DER\n- NX-1986/1989 UX fixes, schema-chain test fix\n- Backend: firestore protocolVersion rule deployed+verified (run 51162869890); relay+mail deploys dispatched\n\n### Verification\n\n- `check-prod-bindings.sh` gate on nexus_platform.dll: prod marker present, dev endpoints + emulator/env seams absent\n- SHA256SUMS included; per-file `.sha256` alongside each binary\n- Smoke: packaged build retained with BUILD-INFO + install notes (unsigned \u00e2\u20ac\u201d SmartScreen prompt expected on first run)\n\n### Checksums\n\nEach asset has a sibling `<name>.sha256`. Verify with `certutil -hashfile <file> SHA256` (Windows) or `sha256sum` (Linux).\n\n### Limitations\n\n- **Unsigned** binaries (Windows prod signing is a separate credential set \u00e2\u20ac\u201d NX-449/NX-530 class; SmartScreen will prompt)\n- Internal version reports `2.0.0+89` (release semver v2.0.1 per the version model)\n",
+  "testing": {
+    "status": "owner-testing-pending",
+    "evidence": []
+  },
+  "approval": {
+    "status": "pending-owner-review"
+  },
+  "publication": {
+    "status": "prerelease",
+    "is_prerelease": true,
+    "is_latest": false,
+    "published_at": "2026-12-22T23:35:43Z"
+  }
+}
