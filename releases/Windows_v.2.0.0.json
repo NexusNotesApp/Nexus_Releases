@@ -1,0 +1,63 @@
+{
+  "schema": "nexus-release-record/v1",
+  "channel": "prod",
+  "release": {
+    "id": 471425823,
+    "tag": "Windows_v.2.0.0",
+    "title": "Nexus Windows v2.0.0",
+    "url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/tag/Windows_v.2.0.0",
+    "api_url": "https://api.github.com/repos/NexusNotesApp/Nexus_Releases/releases/471425823",
+    "created_at": "2026-10-11T17:12:47Z"
+  },
+  "platform": "Windows",
+  "architectures": [
+    "x64"
+  ],
+  "version": "2.0.0",
+  "build": null,
+  "source": {
+    "repo": "NexusNotesApp/Nexus_Notes",
+    "sha": "0f3e0c0a3d8fd7a33823f3de91b963213d0ba31e",
+    "ref": "main"
+  },
+  "artifacts": [
+    {
+      "name": "Nexus-Notes-2.0.0-build45-windows-x64-prod.zip",
+      "size": 84019567,
+      "sha256": "723639f80a7449ad349a70d45dca9e23d7cb7aa2af477dde1188e72624f3aae7",
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/Windows_v.2.0.0/Nexus-Notes-2.0.0-build45-windows-x64-prod.zip",
+      "content_type": "application/zip"
+    },
+    {
+      "name": "Nexus-Notes-Setup-2.0.0-build45-windows-x64.exe",
+      "size": 60674342,
+      "sha256": "092d03e039f1d21ec696dd3d1a1af9d49de79789778907d1f36cf55512dcb4f9",
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/Windows_v.2.0.0/Nexus-Notes-Setup-2.0.0-build45-windows-x64.exe",
+      "content_type": "application/x-msdownload"
+    }
+  ],
+  "signing": {
+    "status": "unsigned"
+  },
+  "notarization": {
+    "status": "not-applicable"
+  },
+  "provenance": {
+    "builder": "windows-d",
+    "story": "NX-1537"
+  },
+  "notes": "## Nexus Notes v2.0.0 (build 45) \u00e2\u20ac\u201d Windows\r\n\r\n**Pre-Release for owner testing \u00e2\u20ac\u201d NOT approved for distribution.**\r\n\r\n- Source: `main` @ `0f3e0c0a3d8fd7a33823f3de91b963213d0ba31e` (owner-approved develop\u00e2\u2020\u2019main merge, 2026-12-06 ~19:10Z; supersedes `20c5899f3`)\r\n- Built: 2026-12-06, agent `windows-d`, production bindings (`nexus-notes-production-8d9c7`, `nexus-notes.net`) compiled in and gate-verified \u00e2\u20ac\u201d no dev endpoints, no emulator/test seams\r\n- Previous approved release: v1.0.88 (2026-11-03)\r\n\r\n### What is in 2.0.0\r\n\r\nThe full Phase-1 rebuild plus the Phase-2 feature wave, including:\r\n\r\n- Local-first notes workspace: rich-text editor, databases/tables/Kanban, tags, search, favorites, templates\r\n- Task management and calendar; My Tasks dashboard\r\n- Attachments, embedded files, PDF preview; import/export and printing\r\n- Trash, backup/recovery, and data-preservation upgrades\r\n- Secure credential storage; Google sign-in (production OAuth verified); subscription entitlements\r\n- Cloud sync with offline-first behavior; shared notebooks and real-time collaboration\r\n- **New in 2.0:** Linux desktop platform (Ubuntu/Mint/Fedora/Debian packages + distro-agnostic tarball) and Linux Docker Server packaging; production build/release governance pipeline\r\n\r\n### Verification performed (this artifact set \u00e2\u20ac\u201d main @ 0f3e0c0a3)\r\n\r\n- Windows: prod-bindings gate + privacy/version/DLL-hash gates green at package time; unsigned portable ZIP + Inno Setup installer produced\r\n- Linux bundle: built in WSL2 Ubuntu-24.04 (cargo 1.99.1, Flutter 3.47.2 pinned); prod bindings string-verified in `libnexus_platform.so` (production project present, zero dev refs)\r\n- WSL2 Ubuntu-24.04 headless smoke: `xvfb-run` launch stayed up 20s (Impeller GL initialized, media_kit registered), no leftover processes\r\n- Fleet compat (install-free, no sudo \u00e2\u20ac\u201d OQ-VM-CREDS): payload extract + `ldd` clean + 15s launch via broadway on all 4 GUI VMs:\r\n  Ubuntu 24.04.4 / Mint 22.3 / Debian 13.8 (deb), Fedora 43 Workstation (rpm via rpm2cpio)\r\n- Docker: `nexus-server:2.0.0-45-0f3e0c0a3` image digest `sha256:785782d30918b29de15518017a3afddeb4fe8d8f051c44a32d5bd85c3a3cbbca`; hardened run (cap-drop ALL, no-new-privileges, read-only rootfs) reached lifecycle `running`, HTTP probe 200\r\n- Full regression suite on this tree family: +5098 ~114 \u00e2\u02c6\u20191 (the \u00e2\u02c6\u20191 is filed defect NX-404; did-not-complete tails re-verified green in isolation)\r\n\r\n### Known limitations\r\n\r\n- **Binaries are unsigned.** Windows Authenticode signing is pending owner-side Microsoft Artifact Signing configuration (NX-449); Apple signing/notarization tracked in NX-452. Treat SmartScreen/reputation prompts accordingly.\r\n- **Linux Mint:** install verification is extract+launch level (no sudo on the fleet VM \u00e2\u20ac\u201d OQ-VM-CREDS); the deb targets the same contract verified on Ubuntu/Debian.\r\n- **Fleet installs pending:** `dpkg -i`/`dnf install` legs need sudo (owner creds pending via OQ-VM-CREDS). This build's compat evidence is extract + ldd + live launch on each distro.\r\n- **Docker:** runtime smoke used an unsigned dev config envelope (`NEXUS_CONFIG_UNSIGNED=1`); full compose deployment (signed config + Postgres + secrets) is tracked in the server stories.\r\n- Pre-Release only: not advertised on the website, update feeds, or Nexus Admin. Promotion requires explicit owner approval.\r\n- **Supersedes:** an earlier artifact set built from `main` @ `20c5899f3` was published under these same tags before the owner approved the follow-on merge `0f3e0c0a3` (~19:10Z). Those binaries are replaced \u00e2\u20ac\u201d verify checksums against the new `.sha256` files.\r\n\r\n### Checksums\r\n\r\nSHA-256 `.sha256` files accompany every artifact. Verify with `certutil -hashfile <file> SHA256` (Windows) or `sha256sum -c <file>.sha256` (Linux).\r\n\r\n",
+  "testing": {
+    "status": "owner-testing-pending",
+    "evidence": []
+  },
+  "approval": {
+    "status": "pending-owner-review"
+  },
+  "publication": {
+    "status": "prerelease",
+    "is_prerelease": true,
+    "is_latest": false,
+    "published_at": "2026-12-06T18:20:47Z"
+  }
+}
