@@ -1,0 +1,58 @@
+{
+  "schema": "nexus-release-record/v1",
+  "channel": "prod",
+  "release": {
+    "id": 493782008,
+    "tag": "MacOS_v.2.0.1",
+    "title": "Nexus macOS v2.0.1",
+    "url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/tag/MacOS_v.2.0.1",
+    "api_url": "https://api.github.com/repos/NexusNotesApp/Nexus_Releases/releases/493782008",
+    "created_at": "2026-10-11T17:12:47Z"
+  },
+  "platform": "MacOS",
+  "architectures": [
+    "arm64"
+  ],
+  "version": "2.0.1",
+  "build": null,
+  "source": {
+    "repo": "NexusNotesApp/Nexus_Notes",
+    "sha": "02d61c1748c23579a609cf2140ed89661d4caf2b",
+    "ref": "main"
+  },
+  "artifacts": [
+    {
+      "name": "Nexus-Notes-2.0.0-build89-macos-arm64.dmg",
+      "size": 84928816,
+      "sha256": "d6fff96ada37923d15e695eb28a1471c3f60c111523f35c915e656e5e46f8c98",
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/MacOS_v.2.0.1/Nexus-Notes-2.0.0-build89-macos-arm64.dmg",
+      "content_type": "application/x-apple-diskimage"
+    }
+  ],
+  "signing": {
+    "status": "signed",
+    "identity": "Developer ID Application"
+  },
+  "notarization": {
+    "status": "notarized:stapled"
+  },
+  "provenance": {
+    "builder": "mac-a",
+    "run": "51200060661",
+    "story": "NX-2015-twin"
+  },
+  "notes": "## Nexus Notes v2.0.1 (build 89) \u00e2\u20ac\u201d macOS\n\n**Pre-Release for owner testing \u00e2\u20ac\u201d NOT approved for distribution.**\n\n- Source: `main` @ `02d61c1748c23579a609cf2140ed89661d4caf2b` (owner-authorized develop\u00e2\u2020\u2019main merge; conditional approval `beb3da8c0`)\n- Built: 2026-12-22, self-hosted `nexus-mac-01` runner (CI run 51200060661), production bindings (`nexus-notes-production-8d9c7`, `nexus-notes.net`) compiled in and gate-verified \u00e2\u20ac\u201d no dev endpoints, no test seams\n- Previous: v2.0.0 (build 89 @ 57dc3003bb, 2026-12-21)\n\n### What is in 2.0.1\n\n- Microsoft email chain: NX-1992 panel, NX-2010 client_id, OAuth flight-TTL fix, redirect_host seam\n- Sync/auth fixes: NX-2000 403-class handling, NX-2001 protocolVersion, NX-1987 merge I/O\n- NX-1184 remote-wipe SPKI DER\n- NX-1986/1989 UX fixes, schema-chain test fix\n- Backend: firestore protocolVersion rule deployed+verified (run 51162869890)\n\n### Verification\n\n- `verify-signed-macos.sh` 12/12 PASS \u00e2\u20ac\u201d DMG signature, notarized ticket stapled, Gatekeeper assessment, deep+strict app signature, hardened runtime, Developer ID Application, secure timestamp, Release-Prod entitlements, no get-task-allow\n- `check-prod-signing-macos.sh --environment production` PASS \u00e2\u20ac\u201d prod signer + bundle id + notarized ticket\n- SHA256SUMS included; `shasum -a 256 -c` verified\n\n### Install\n\nMount the DMG, drag Nexus Notes to Applications. Gatekeeper-clean (notarized + stapled). Bundle: `com.nexusnotes.notes`, macOS arm64.\n\n### Checksums\n\n`Nexus-Notes-2.0.0-build89-macos-arm64.dmg.sha256` \u00e2\u20ac\u201d verify with `shasum -a 256 Nexus-Notes-2.0.0-build89-macos-arm64.dmg`.\n\n### Limitations\n\n- Internal version reports `2.0.0+89` (release semver v2.0.1 per the version model)\n- iOS/iPadOS archives produced separately \u00e2\u20ac\u201d TestFlight dispatch held pending a separate explicit owner order\n",
+  "testing": {
+    "status": "owner-testing-pending",
+    "evidence": []
+  },
+  "approval": {
+    "status": "pending-owner-review"
+  },
+  "publication": {
+    "status": "prerelease",
+    "is_prerelease": true,
+    "is_latest": false,
+    "published_at": "2026-12-23T00:18:20Z"
+  }
+}
