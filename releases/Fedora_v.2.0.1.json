@@ -1,0 +1,56 @@
+{
+  "schema": "nexus-release-record/v1",
+  "channel": "prod",
+  "release": {
+    "id": 493732884,
+    "tag": "Fedora_v.2.0.1",
+    "title": "Nexus Fedora v2.0.1",
+    "url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/tag/Fedora_v.2.0.1",
+    "api_url": "https://api.github.com/repos/NexusNotesApp/Nexus_Releases/releases/493732884",
+    "created_at": "2026-10-11T17:12:47Z"
+  },
+  "platform": "Fedora",
+  "architectures": [
+    "x64"
+  ],
+  "version": "2.0.1",
+  "build": null,
+  "source": {
+    "repo": "NexusNotesApp/Nexus_Notes",
+    "sha": "02d61c1748c23579a609cf2140ed89661d4caf2b",
+    "ref": "main"
+  },
+  "artifacts": [
+    {
+      "name": "nexus-notes-2.0.1-1.x86_64.rpm",
+      "size": 69634090,
+      "sha256": "2dec3465d013e63c8aa12fc906417bfdfc4b34ff5a46f09d75d716baa849db3d",
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/Fedora_v.2.0.1/nexus-notes-2.0.1-1.x86_64.rpm",
+      "content_type": "application/x-rpm"
+    }
+  ],
+  "signing": {
+    "status": "unsigned"
+  },
+  "notarization": {
+    "status": "not-applicable"
+  },
+  "provenance": {
+    "builder": "windows-c",
+    "story": "NX-2015"
+  },
+  "notes": "## Nexus Notes v2.0.1 (build 89) \u00e2\u20ac\u201d Fedora\n\n**Pre-Release for owner testing \u00e2\u20ac\u201d NOT approved for distribution.**\n\n- Source: `main` @ `02d61c1748c23579a609cf2140ed89661d4caf2b` (owner-authorized develop\u00e2\u2020\u2019main merge; conditional approval `beb3da8c0`)\n- Built: 2026-12-22, agent `windows-c` (WSL2 toolchain, pinned Flutter 3.47.2), production bindings compiled in and gate-verified \u00e2\u20ac\u201d no dev endpoints, no emulator/test seams\n- Previous: v2.0.0 (build 45, 2026-12-06)\n\n### What is in 2.0.1\n\n- Microsoft email chain: NX-1992 panel, NX-2010 client_id, OAuth flight-TTL fix, redirect_host seam\n- Sync/auth fixes: NX-2000 403-class handling, NX-2001 protocolVersion, NX-1987 merge I/O\n- NX-1184 remote-wipe SPKI DER; NX-1986/1989 UX fixes; schema-chain test fix\n- Backend: firestore protocolVersion rule deployed+verified (run 51162869890); relay+mail deploys dispatched\n\n### Contents\n\n- `nexus-notes-2.0.1-1.x86_64.rpm`\n\n### Verification\n\n- Payload extract-verified on Fedora 45 (WSL): rpm payload complete, ldd zero-missing on nexusd; rpm metadata parses (`nexus-notes 2.0.1`)\n\n### Checksums\n\nEach asset has a sibling `<name>.sha256` \u00e2\u20ac\u201d verify with `sha256sum -c`.\n\n### Limitations\n\n- Internal version reports `2.0.0+89` (release semver v2.0.1 per the version model)\n- Linux packages are unsigned (distro signing track is separate)\n",
+  "testing": {
+    "status": "owner-testing-pending",
+    "evidence": []
+  },
+  "approval": {
+    "status": "pending-owner-review"
+  },
+  "publication": {
+    "status": "prerelease",
+    "is_prerelease": true,
+    "is_latest": false,
+    "published_at": "2026-12-22T23:37:02Z"
+  }
+}
