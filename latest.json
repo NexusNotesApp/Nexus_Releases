@@ -1,0 +1,5 @@
+{
+  "schema": "nexus-release-latest/v1",
+  "channel": "prod",
+  "platforms": {}
+}
