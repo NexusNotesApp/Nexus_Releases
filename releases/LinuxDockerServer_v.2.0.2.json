@@ -1,0 +1,56 @@
+{
+  "schema": "nexus-release-record/v1",
+  "channel": "prod",
+  "release": {
+    "id": 495534600,
+    "tag": "LinuxDockerServer_v.2.0.2",
+    "title": "Nexus LinuxDockerServer v2.0.2",
+    "url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/tag/LinuxDockerServer_v.2.0.2",
+    "api_url": "https://api.github.com/repos/NexusNotesApp/Nexus_Releases/releases/495534600",
+    "created_at": "2026-12-23T06:16:16Z"
+  },
+  "platform": "LinuxDockerServer",
+  "architectures": [
+    "amd64"
+  ],
+  "version": "2.0.2",
+  "build": null,
+  "source": {
+    "repo": "NexusNotesApp/Nexus_Notes",
+    "sha": "02d61c1748c23579a609cf2140ed89661d4caf2b",
+    "ref": "main"
+  },
+  "artifacts": [
+    {
+      "name": "nexus-server-2.0.2.docker.tar.gz",
+      "size": 29502736,
+      "sha256": "31fedcfc21089a6ac783961291ba20455d927d3d95e02e462be7ff17daa60c3b",
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/LinuxDockerServer_v.2.0.2/nexus-server-2.0.2.docker.tar.gz",
+      "content_type": "application/x-gtar"
+    }
+  ],
+  "signing": {
+    "status": "unsigned"
+  },
+  "notarization": {
+    "status": "not-applicable"
+  },
+  "provenance": {
+    "builder": "windows-b",
+    "story": "NX-2015"
+  },
+  "notes": "## Nexus Notes Server v2.0.2 \u00e2\u20ac\u201d Linux Docker Server\n\n**Pre-Release for owner testing \u00e2\u20ac\u201d NOT approved for distribution.**\n\n- Source: `main` @ `02d61c1748c23579a609cf2140ed89661d4caf2b` (owner-authorized merge)\n- Built: 2026-12-24, agent `windows-b` \u00e2\u20ac\u201d **remediation re-cut of the rejected v2.0.1 Docker artifact** (owner directive 2026-12-24 \u00c2\u00a71 / NX-2015)\n- Version allocated via centralized registry: `LinuxDockerServer` prod \u00e2\u2020\u2019 `2.0.2` (alloc `alloc-1798078906-0`); workspace `Cargo.toml` stamped `2.0.2` in the build tree only \u00e2\u20ac\u201d `main` not mutated\n- `application/server/Dockerfile.server` (build context = repo root, LF-normalized tree via `git archive` of the approved SHA)\n- Image: `nexus-server:2.0.2` \u00e2\u20ac\u201d digest `sha256:47aee5fa301f0fc73dbc562696dd6be390c9c61cc11bd07017fac9b7d45a68c4`\n\n### Contents\n\n- `nexus-server-2.0.2.docker.tar.gz` \u00e2\u20ac\u201d gzipped `docker save` export; `docker load` then run per `application/server/deploy/` (bundled compose)\n\n### Verification\n\n- `version_gate.py` (rule 50 \u00c2\u00a79): LinuxDockerServer prod alloc binding PASS, artifact name PASS, embedded RepoTag `nexus-server:2.0.2` PASS, stage folder PASS\n- Hardened runtime contract verified on the built image: `cap_drop ALL`, `no-new-privileges`, read-only root FS, non-root uid 10001\n- Bundled deploy topology: postgres + app on private bridge \u00e2\u2020\u2019 `{\"status\":\"running\",\"checks\":[config ok, adapter ok]}` \u00e2\u20ac\u201d health endpoint HTTP 200\n- **Defect carried from source (not introduced here)**: `install`'s `BinSeal::seal` (nexus_server.rs:223) writes an invalid JSON config dump \u00e2\u20ac\u201d runnable config required the hand-written envelope + `NEXUS_CONFIG_UNSIGNED=1`. Fix belongs on develop (seal must emit the signed envelope + sign with the server identity key).\n\n### Limitations\n\n- Image identity is carried by tag + OCI labels (no `org.opencontainers.image.version` label in Dockerfile.server \u00e2\u20ac\u201d candidate follow-up)\n- Not yet published to ghcr (registry publish leg is a separate workflow)\n",
+  "testing": {
+    "status": "owner-testing-pending",
+    "evidence": []
+  },
+  "approval": {
+    "status": "pending-owner-review"
+  },
+  "publication": {
+    "status": "prerelease",
+    "is_prerelease": true,
+    "is_latest": false,
+    "published_at": "2026-12-24T02:42:47Z"
+  }
+}
