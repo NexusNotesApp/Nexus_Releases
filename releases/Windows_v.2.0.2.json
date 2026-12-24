@@ -1,0 +1,63 @@
+{
+  "schema": "nexus-release-record/v1",
+  "channel": "prod",
+  "release": {
+    "id": 495534278,
+    "tag": "Windows_v.2.0.2",
+    "title": "Nexus Windows v2.0.2",
+    "url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/tag/Windows_v.2.0.2",
+    "api_url": "https://api.github.com/repos/NexusNotesApp/Nexus_Releases/releases/495534278",
+    "created_at": "2026-12-23T06:16:16Z"
+  },
+  "platform": "Windows",
+  "architectures": [
+    "x64"
+  ],
+  "version": "2.0.2",
+  "build": 94,
+  "source": {
+    "repo": "NexusNotesApp/Nexus_Notes",
+    "sha": "02d61c1748c23579a609cf2140ed89661d4caf2b",
+    "ref": "main"
+  },
+  "artifacts": [
+    {
+      "name": "Nexus-Notes-2.0.2-windows-x64-prod.zip",
+      "size": 87144776,
+      "sha256": "ea702b13ab75ea13f5f6f35815f1aa0b32613e6fa002e027e27e09300e96ca9c",
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/Windows_v.2.0.2/Nexus-Notes-2.0.2-windows-x64-prod.zip",
+      "content_type": "application/zip"
+    },
+    {
+      "name": "Nexus-Notes-Setup-2.0.2-windows-x64.exe",
+      "size": 62252922,
+      "sha256": "89814b7f85568f448a6650e5be19c837b16dd07a2b876c15c971a067afc28cf8",
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/Windows_v.2.0.2/Nexus-Notes-Setup-2.0.2-windows-x64.exe",
+      "content_type": "application/x-msdownload"
+    }
+  ],
+  "signing": {
+    "status": "unsigned"
+  },
+  "notarization": {
+    "status": "not-applicable"
+  },
+  "provenance": {
+    "builder": "windows-b",
+    "story": "NX-2015"
+  },
+  "notes": "## Nexus Notes v2.0.2 (build 94) \u00e2\u20ac\u201d Windows\n\n**Pre-Release for owner testing \u00e2\u20ac\u201d NOT approved for distribution.**\n\n- Source: `main` @ `02d61c1748c23579a609cf2140ed89661d4caf2b` (owner-authorized develop\u00e2\u2020\u2019main merge; conditional approval `beb3da8c0`)\n- Built: 2026-12-24, agent `windows-b` \u00e2\u20ac\u201d **remediation re-cut of the rejected v2.0.1 Windows artifacts** (owner directive 2026-12-24 \u00c2\u00a71 / NX-2015)\n- Version allocated via centralized registry: `Windows` prod \u00e2\u2020\u2019 `2.0.2` (alloc `alloc-1798078897-0`); version stamp applied in the isolated build worktree only \u00e2\u20ac\u201d `main` not mutated\n- Production bindings (`nexus-notes-production-8d9c7`, `nexus-notes.net`) compiled in and gate-verified \u00e2\u20ac\u201d no dev endpoints, no emulator/test seams\n- Previous: v2.0.0 (build 45, 2026-12-06); supersedes rejected v2.0.1 artifacts\n\n### What is in this build (same source SHA as v2.0.1)\n\n- Microsoft email chain: NX-1992 panel, NX-2010 client_id, OAuth flight-TTL fix, redirect_host seam\n- Sync/auth fixes: NX-2000 403-class handling, NX-2001 protocolVersion, NX-1987 merge I/O\n- NX-1184 remote-wipe SPKI DER\n- NX-1986/1989 UX fixes, schema-chain test fix\n- Backend: firestore protocolVersion rule deployed+verified (run 51162869890); relay+mail deploys dispatched\n\n### Verification\n\n- `version_gate.py` (rule 50 \u00c2\u00a79): version `2.0.2` PASS, artifact names PASS, Windows prod alloc binding PASS, embedded `2.0.2+94` on NexusNotes.exe + `2.0.2.94` on setup exe PASS, stage folder PASS\n- `check-prod-bindings.sh` gate on nexus_platform.dll: prod marker present, dev endpoints + emulator/env seams absent\n- SHA256SUMS included; per-file `.sha256` alongside each binary\n- Smoke: packaged build retained with BUILD-INFO + install notes (unsigned \u00e2\u20ac\u201d SmartScreen prompt expected on first run)\n\n### Checksums\n\nEach asset has a sibling `<name>.sha256`. Verify with `certutil -hashfile <file> SHA256` (Windows) or `sha256sum` (Linux).\n\n### Limitations\n\n- **Unsigned** binaries (Windows prod signing is a separate credential set \u00e2\u20ac\u201d NX-449/NX-530 class; SmartScreen will prompt)\n- Build worktree carried a version-stamp diff (pubspec/lib.rs/Cargo.toml \u00e2\u2020\u2019 2.0.2+94) plus gate-tooling overlay from `develop`; `main` itself was not mutated\n- Known defect carried from source (not introduced here): server `BinSeal::seal` writes invalid config envelope \u00e2\u20ac\u201d tracked on NX-2015 thread\n",
+  "testing": {
+    "status": "owner-testing-pending",
+    "evidence": []
+  },
+  "approval": {
+    "status": "pending-owner-review"
+  },
+  "publication": {
+    "status": "prerelease",
+    "is_prerelease": true,
+    "is_latest": false,
+    "published_at": "2026-12-24T02:42:25Z"
+  }
+}
