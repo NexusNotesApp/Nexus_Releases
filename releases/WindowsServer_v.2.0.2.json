@@ -1,0 +1,56 @@
+{
+  "schema": "nexus-release-record/v1",
+  "channel": "prod",
+  "release": {
+    "id": 495534431,
+    "tag": "WindowsServer_v.2.0.2",
+    "title": "Nexus WindowsServer v2.0.2",
+    "url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/tag/WindowsServer_v.2.0.2",
+    "api_url": "https://api.github.com/repos/NexusNotesApp/Nexus_Releases/releases/495534431",
+    "created_at": "2026-12-23T06:16:16Z"
+  },
+  "platform": "WindowsServer",
+  "architectures": [
+    "x64"
+  ],
+  "version": "2.0.2",
+  "build": null,
+  "source": {
+    "repo": "NexusNotesApp/Nexus_Notes",
+    "sha": "02d61c1748c23579a609cf2140ed89661d4caf2b",
+    "ref": "main"
+  },
+  "artifacts": [
+    {
+      "name": "Nexus-Notes-Server-Setup-2.0.2-unsigned.exe",
+      "size": 3182823,
+      "sha256": "f39b93d252e0959c6162446920b343d482785a2ba827a83de545f97b7883228e",
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/WindowsServer_v.2.0.2/Nexus-Notes-Server-Setup-2.0.2-unsigned.exe",
+      "content_type": "application/x-msdownload"
+    }
+  ],
+  "signing": {
+    "status": "unsigned"
+  },
+  "notarization": {
+    "status": "not-applicable"
+  },
+  "provenance": {
+    "builder": "windows-b",
+    "story": "NX-2015"
+  },
+  "notes": "## Nexus Notes Server v2.0.2 \u00e2\u20ac\u201d Windows Server\n\n**Pre-Release for owner testing \u00e2\u20ac\u201d NOT approved for distribution.**\n\n- Source: `main` @ `02d61c1748c23579a609cf2140ed89661d4caf2b` (owner-authorized merge)\n- Built: 2026-12-24, agent `windows-b` \u00e2\u20ac\u201d **remediation re-cut of the rejected v2.0.1 Windows Server artifact** (owner directive 2026-12-24 \u00c2\u00a71 / NX-2015)\n- Version allocated via centralized registry: `WindowsServer` prod \u00e2\u2020\u2019 `2.0.2` (alloc `alloc-1798078903-0`); workspace `Cargo.toml` stamped `2.0.2` in the isolated build worktree only \u00e2\u20ac\u201d `main` not mutated\n- Inno Setup 6 (`NexusServer-Setup.iss`)\n\n### Contents\n\n- `Nexus-Notes-Server-Setup-2.0.2-unsigned.exe` \u00e2\u20ac\u201d Inno installer carrying the release server binaries (nexus_server + authz + lan_admin + mint tools) built `cargo build --release` at workspace version `2.0.2`\n\n### Verification\n\n- `version_gate.py` (rule 50 \u00c2\u00a79): WindowsServer prod alloc binding PASS, embedded `2.0.2` on the setup exe PASS, stage folder PASS\n- sha256 alongside\n\n### Limitations\n\n- **Unsigned** (Windows prod signing is a separate credential set \u00e2\u20ac\u201d NX-449 class; SmartScreen prompt expected)\n- Known defect carried from source (not introduced here): server `BinSeal::seal` writes an invalid config envelope \u00e2\u20ac\u201d install\u00e2\u2020\u2019run needs a signed envelope; tracked on the NX-2015 thread\n",
+  "testing": {
+    "status": "owner-testing-pending",
+    "evidence": []
+  },
+  "approval": {
+    "status": "pending-owner-review"
+  },
+  "publication": {
+    "status": "prerelease",
+    "is_prerelease": true,
+    "is_latest": false,
+    "published_at": "2026-12-24T02:42:33Z"
+  }
+}
