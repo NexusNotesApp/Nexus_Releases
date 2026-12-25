@@ -1,0 +1,65 @@
+{
+  "schema": "nexus-release-record/v1",
+  "channel": "prod",
+  "release": {
+    "id": 496934811,
+    "tag": "LinuxDockerServer_v.2.0.3",
+    "title": "Nexus LinuxDockerServer v2.0.3",
+    "url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/tag/LinuxDockerServer_v.2.0.3",
+    "api_url": "https://api.github.com/repos/NexusNotesApp/Nexus_Releases/releases/496934811",
+    "created_at": "2026-12-24T09:43:43Z"
+  },
+  "platform": "LinuxDockerServer",
+  "architectures": [
+    "x64"
+  ],
+  "version": "2.0.3",
+  "build": null,
+  "source": {
+    "repo": "NexusNotesApp/Nexus_Notes",
+    "sha": "a0b44522392ad4ab65eef275b18961609810ce75",
+    "ref": "main"
+  },
+  "artifacts": [
+    {
+      "name": "docker-trivy-2.0.3.sarif",
+      "size": 942,
+      "sha256": null,
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/LinuxDockerServer_v.2.0.3/docker-trivy-2.0.3.sarif",
+      "content_type": "application/octet-stream"
+    },
+    {
+      "name": "image-amd64.tar",
+      "size": 29796352,
+      "sha256": "1059fbc8ad90fd85b58afad70f7953912294b8c7695acbe5b227e405278d5bf0",
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/LinuxDockerServer_v.2.0.3/image-amd64.tar",
+      "content_type": "application/x-tar"
+    }
+  ],
+  "signing": {
+    "status": "cosign-keyless",
+    "identity": "ghcr"
+  },
+  "notarization": {
+    "status": "not-applicable"
+  },
+  "provenance": {
+    "builder": "publish-prod-release-local",
+    "workflow-run": "51724397108",
+    "produce-run": "51685946262"
+  },
+  "notes": "## Nexus LinuxDockerServer v2.0.3\n\n**Pre-Release \u2014 awaiting owner testing; not approved for distribution.**\n\n- Source: main @ a0b44522392ad4ab65eef275b18961609810ce75\n- Built: 2026-12-25T04:40:00Z UTC\n- Previous release for this platform: LinuxDockerServer_v.2.0.2 (Pre-Release candidate)\n- Image: ghcr.io/nexusnotesapp/nexus-server:2.0.3 \u2014 cosign keyless signed, SLSA provenance, digest sha256:dbb9c9a1b0966f98358a109f8591efce9f5e0cdd00ca0c4f3b82d91681e0f0bc\n\nVerify artifacts against the attached .sha256 files before installing.\n",
+  "testing": {
+    "status": "pending",
+    "evidence": []
+  },
+  "approval": {
+    "status": "pending-owner-review"
+  },
+  "publication": {
+    "status": "prerelease",
+    "is_prerelease": true,
+    "is_latest": false,
+    "published_at": "2026-12-25T04:36:21Z"
+  }
+}
