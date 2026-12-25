@@ -1,0 +1,63 @@
+{
+  "schema": "nexus-release-record/v1",
+  "channel": "prod",
+  "release": {
+    "id": 497025582,
+    "tag": "MacOS_v.2.0.3",
+    "title": "Nexus MacOS v2.0.3",
+    "url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/tag/MacOS_v.2.0.3",
+    "api_url": "https://api.github.com/repos/NexusNotesApp/Nexus_Releases/releases/497025582",
+    "created_at": "2026-12-25T04:36:33Z"
+  },
+  "platform": "MacOS",
+  "architectures": [
+    "arm64"
+  ],
+  "version": "2.0.3",
+  "build": null,
+  "source": {
+    "repo": "NexusNotesApp/Nexus_Notes",
+    "sha": "d68df5b3c7273537c8e4ab53179b074550944473",
+    "ref": "main"
+  },
+  "artifacts": [
+    {
+      "name": "Nexus-Notes-2.0.3-macos-arm64.dmg",
+      "size": 85221927,
+      "sha256": "089a2c51ab28cd00cb99b2f6ebd3165c4e0a882da53ab4d03957b05fdef30162",
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/MacOS_v.2.0.3/Nexus-Notes-2.0.3-macos-arm64.dmg",
+      "content_type": "application/x-apple-diskimage"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size": 100,
+      "sha256": "313715e16a7f575c1cc6a4ad2e60ca158b018cc7cc8a3d92815b32408e8d249b",
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/MacOS_v.2.0.3/SHA256SUMS",
+      "content_type": "application/octet-stream"
+    }
+  ],
+  "signing": {
+    "status": "unsigned"
+  },
+  "notarization": {
+    "status": "not-applicable"
+  },
+  "provenance": {
+    "builder": "publish-prod-release",
+    "run": "51740902143"
+  },
+  "notes": "## Nexus MacOS v2.0.3\n\n**Pre-Release \u2014 awaiting owner testing; not approved for distribution.**\n\n- Source: main @ d68df5b3c7273537c8e4ab53179b074550944473\n- Built: 2026-12-25T06:41:21Z UTC\n- Previous approved release: MacOS_v1.0.88\n\nVerify artifacts against the attached .sha256 files before installing.\n",
+  "testing": {
+    "status": "pending",
+    "evidence": []
+  },
+  "approval": {
+    "status": "pending-owner-review"
+  },
+  "publication": {
+    "status": "prerelease",
+    "is_prerelease": true,
+    "is_latest": false,
+    "published_at": "2026-12-25T06:41:38Z"
+  }
+}
