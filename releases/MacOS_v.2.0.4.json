@@ -1,0 +1,56 @@
+{
+  "schema": "nexus-release-record/v1",
+  "channel": "prod",
+  "release": {
+    "id": 501652112,
+    "tag": "MacOS_v.2.0.4",
+    "title": "Nexus MacOS v2.0.4",
+    "url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/tag/MacOS_v.2.0.4",
+    "api_url": "https://api.github.com/repos/NexusNotesApp/Nexus_Releases/releases/501652112",
+    "created_at": "2026-12-25T06:41:43Z"
+  },
+  "platform": "MacOS",
+  "architectures": [
+    "arm64"
+  ],
+  "version": "2.0.4",
+  "build": null,
+  "source": {
+    "repo": "NexusNotesApp/Nexus_Notes",
+    "sha": "845c310b9236921662afe32f45632866c5d8bb4d",
+    "ref": "main"
+  },
+  "artifacts": [
+    {
+      "name": "Nexus-Notes-2.0.4-macos-arm64.dmg",
+      "size": 86207168,
+      "sha256": "2dd00f80a40aa903d0d5cb3f39e70a01aba624de38e7ca1ea42e7e18a62de8ec",
+      "download_url": "https://github.com/NexusNotesApp/Nexus_Releases/releases/download/MacOS_v.2.0.4/Nexus-Notes-2.0.4-macos-arm64.dmg",
+      "content_type": "application/x-apple-diskimage"
+    }
+  ],
+  "signing": {
+    "status": "unsigned"
+  },
+  "notarization": {
+    "status": "not-applicable"
+  },
+  "provenance": {
+    "builder": "publish-prod-release",
+    "run": "52413651627"
+  },
+  "notes": "## Nexus MacOS v2.0.4\n\n**Pre-Release; not approved for distribution.**\n\n- Source: main @ 845c310b9236921662afe32f45632866c5d8bb4d\n- Built: 2026-12-29T00:13:37Z UTC\n- Previous approved release: MacOS_v1.0.88\n\nVerify artifacts against the attached .sha256 files before installing.\n",
+  "testing": {
+    "status": "pending",
+    "evidence": []
+  },
+  "approval": {
+    "status": "pending-owner-review"
+  },
+  "publication": {
+    "status": "prerelease",
+    "is_prerelease": true,
+    "is_latest": false,
+    "published_at": "2026-12-29T00:13:42Z"
+  }
+}
